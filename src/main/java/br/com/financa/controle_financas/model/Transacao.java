@@ -3,7 +3,9 @@ package br.com.financa.controle_financas.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -13,10 +15,12 @@ public class Transacao {
     @Id
     private Long id;
     private String categoria;
-    private Double valor;
+    private BigDecimal valor;
     private String tipo;
     private LocalDateTime data;
     private String descricao;
+    @ManyToOne
+    private Conta conta;
 
     public Transacao() {
 
@@ -38,11 +42,11 @@ public class Transacao {
         return categoria;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 
-    public Double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
@@ -68,5 +72,13 @@ public class Transacao {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public Conta getConta() {
+        return conta;
+    }
+
+    public void setConta(Conta conta) {
+        this.conta = conta;
     }
 }
